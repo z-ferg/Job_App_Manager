@@ -1,18 +1,3 @@
-DROP TYPE IF EXISTS application_status CASCADE;
-DROP TYPE IF EXISTS interview_modality_t CASCADE;
-DROP TYPE IF EXISTS interview_type_t CASCADE;
-DROP TYPE IF EXISTS reminder_type_t CASCADE;
-DROP TABLE IF EXISTS reminder CASCADE;
-DROP TABLE IF EXISTS interview CASCADE;
-DROP TABLE IF EXISTS event_registration CASCADE;
-DROP TABLE IF EXISTS event_recruiters CASCADE;
-DROP TABLE IF EXISTS application CASCADE;
-DROP TABLE IF EXISTS job_listing CASCADE;
-DROP TABLE IF EXISTS recruiter CASCADE;
-DROP TABLE IF EXISTS career_fair_event CASCADE;
-DROP TABLE IF EXISTS student CASCADE;
-DROP TABLE IF EXISTS company CASCADE;
-
 -- COMPANY
 CREATE TABLE company (
     company_id    SERIAL PRIMARY KEY,
@@ -125,7 +110,8 @@ CREATE TABLE event_registration (
     CONSTRAINT fk_registration_student
         FOREIGN KEY (student_id) REFERENCES student (student_id),
     CONSTRAINT fk_registration_event
-        FOREIGN KEY (event_id) REFERENCES career_fair_event (event_id)
+        FOREIGN KEY (event_id) REFERENCES career_fair_event (event_id),
+    CONSTRAINT chk_match_score CHECK (match_score BETWEEN 0 AND 100)
 );
 
 -- INTERVIEW
@@ -140,7 +126,7 @@ CREATE TABLE interview (
     notes               TEXT NULL,
     CONSTRAINT chk_interview_round CHECK (round_num >= 1),
     CONSTRAINT fk_interview_application
-        FOREIGN KEY (application_id) REFERENCES application (application_id) ON DELETE CASCADE,
+        FOREIGN KEY (application_id) REFERENCES application (application_id),
     CONSTRAINT fk_interview_recruiter
         FOREIGN KEY (recruiter_id) REFERENCES recruiter (recruiter_id)
         ON DELETE SET NULL
@@ -159,9 +145,9 @@ CREATE TABLE reminder (
         num_nonnulls(application_id, interview_id, registration_id) = 1
     ),
     CONSTRAINT fk_reminder_application
-        FOREIGN KEY (application_id) REFERENCES application (application_id) ON DELETE CASCADE,
+        FOREIGN KEY (application_id) REFERENCES application (application_id),
     CONSTRAINT fk_reminder_interview
-        FOREIGN KEY (interview_id) REFERENCES interview (interview_id) ON DELETE CASCADE,
+        FOREIGN KEY (interview_id) REFERENCES interview (interview_id),
     CONSTRAINT fk_reminder_registration
-        FOREIGN KEY (registration_id) REFERENCES event_registration (registration_id) ON DELETE CASCADE
+        FOREIGN KEY (registration_id) REFERENCES event_registration (registration_id)
 );
