@@ -73,10 +73,13 @@ def semantic_search(docs: List[str], query: str, task: str, limit: int = -1) -> 
 
 
 if __name__ == "__main__":
-    print(chat_func("Tell me joke"), "\n\n")
+    print("Q: Tell me a joke")
+    print("A: ", chat_func("Tell me joke"), "\n\n")
     
-    print(semantic_search(
+    print("Q: If I want to know where Richmond, Virginia is, which document would help most from:")
+    print("\tMap of Virginia, Chemistry 101, Introduction to Economics")
+    print("A: ", semantic_search(
         docs  = ['Map of Virginia', 'Chemistry 101', 'Introduction to Economics'],
-        query = "What is the first element of the periodic table?",
+        query = "Where is Richmond, Virginia?",
         task  = "Given a question, retrieve passages that answer it"
     ))
