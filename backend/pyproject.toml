@@ -25,6 +25,9 @@ dependencies = [
     "psycopg[binary,pool]",
     "argon2-cffi",
     "uvicorn",
+
+    # --- LLM Extensions ---
+    "openai",
 ]
 
 [project.optional-dependencies]
