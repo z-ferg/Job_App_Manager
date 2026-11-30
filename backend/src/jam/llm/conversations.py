@@ -1,3 +1,4 @@
+from dotenv import load_dotenv
 from openai import OpenAI
 from typing import List
 
@@ -5,6 +6,7 @@ import os
 import math
 
 # Modify OpenAI's API key and API base to use the server.
+load_dotenv()
 openai_api_key = os.getenv('ARC_API_KEY')
 openai_api_base = "https://llm-api.arc.vt.edu/api/v1"
 
