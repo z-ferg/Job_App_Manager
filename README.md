@@ -23,6 +23,10 @@ To use the LLM features, obtain an ARC API key:
 4. At the very bottom, click 'show' and copy your API key
 5. Past your key into your .env file with the name ARC_API_KEY as above
 
+> Note that you need to be connected to the Virginia Tech network (i.e. on campus or via a VPN) to use the LLM features.
+
+> If using WSL2, you may need to enable [mirrored networking](https://learn.microsoft.com/en-us/windows/wsl/networking#mirrored-mode-networking) if the VPN is not working.
+
 ---
 
 ### Backend Server
