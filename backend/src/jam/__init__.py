@@ -22,6 +22,7 @@ from .routers import (
     recruiters,
     registrations,
     reminders,
+    weekly_summary,
 )
 
 # ---------------------------------------------------------------------------
@@ -82,7 +83,7 @@ def create_app() -> FastAPI:
     register_error_handlers(app)
     for module in (
         applications, auth, companies, events, interviews, job_listings,
-        recruiters, registrations, reminders, students
+        recruiters, registrations, reminders, students, weekly_summary
     ):
         app.include_router(module.router)
 
