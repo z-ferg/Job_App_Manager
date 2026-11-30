@@ -47,8 +47,8 @@ jam-api = "jam.__main__:main"
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
-# [tool.setuptools.packages.find]
-# where = ["src"]
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.ruff.lint.flake8-bugbear]
 # fix from https://stackoverflow.com/questions/73306462/flake8-throws-b008-fastapi-data-type-definitions 
