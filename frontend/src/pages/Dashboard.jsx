@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import CompanyAvatar from '../components/CompanyAvatar.jsx';
 import DateBlock from '../components/DateBlock.jsx';
-import { getStudent } from '../api/auth.js'
+import { getStudent } from '../api/auth.js';
+import { getWeeklySummary } from '../api/weekly.js';
 import { formatShort, parseDate, reminderGroup, reminderWhen } from '../utils/dates.js';
 
 function greeting(now) {
@@ -16,7 +18,11 @@ function greeting(now) {
 export default function Dashboard() {
   const { applications, reminders, fairs } = useOutletContext();
   const now = new Date();
-  const student = getStudent()
+  const student = getStudent();
+
+  const [summary, setSummary] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   const firstName = student?.name.split(' ')[0] ?? 'missing_name';
   const major = student?.major ?? 'missing_major';
@@ -43,6 +49,20 @@ export default function Dashboard() {
 
   const upcomingFairs = fairs.filter((f) => parseDate(f.date) >= now).slice(0, 2);
 
+  const handleWeeklySummary = async () => {
+    if (!student?.student_id) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const text = await getWeeklySummary(student.student_id);
+      setSummary(text);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
       <header className="page-header">
@@ -55,6 +75,10 @@ export default function Dashboard() {
           </h1>
         </div>
         <div className="actions">
+          <button type="button" className="btn btn--secondary" onClick={handleWeeklySummary} disabled={loading}>
+            <Icon name="calendar" size={18} />
+            {loading ? 'Generating…' : 'Weekly summary'}
+          </button>
           <Link to="/reminders" className="btn btn--secondary">
             <Icon name="bell" size={18} />
             New reminder
@@ -74,6 +98,22 @@ export default function Dashboard() {
           </div>
         ))}
       </div>
+
+      {summary && (
+        <section className="card">
+          <div className="card__header">
+            <h2 className="card__title">Weekly Summary</h2>
+            <button type="button" className="link-sm" onClick={() => setSummary(null)}>Dismiss</button>
+          </div>
+          <div className="summary-content" dangerouslySetInnerHTML={{ __html: summary.replace(/\n/g, '<br />') }} />
+        </section>
+      )}
+
+      {error && (
+        <section className="card">
+          <p className="muted" role="alert">Couldn't generate summary: {error}</p>
+        </section>
+      )}
 
       <div className="split">
         <section className="card split__main">
