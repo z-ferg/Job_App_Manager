@@ -15,6 +15,14 @@ cp .env.example .env
 
 Then replace the "<<PASSWORD_HERE>>" placeholder with the connection string from the Neon database before continuing.
 
+### LLM Extensions
+To use the LLM features, obtain an ARC API key:
+1. Go to this link: https://llm.arc.vt.edu/
+2. Login and go to settings
+3. Click on account 
+4. At the very bottom, click 'show' and copy your API key
+5. Past your key into your .env file with the name ARC_API_KEY as above
+
 ---
 
 ### Backend Server
