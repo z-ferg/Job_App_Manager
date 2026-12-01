@@ -46,6 +46,55 @@
       "variants": ["Meta", "Facebook", "FB", "Meta Platforms, Inc.", "facebok", "Instagram", "WhatsApp"],
       "expected_company_id": 21,
       "min_accuracy": 0.85
+    },
+    {
+      "id": "normalize-4",
+      "difficulty": "easy",
+      "variants": ["Microsoft", "microsoft", "Microsfot", "Microsoft Corporation"],
+      "expected_company_id": 5,
+      "min_accuracy": 1.0
+    },
+    {
+      "id": "normalize-5",
+      "difficulty": "easy",
+      "variants": ["NVIDIA", "Nvidia", "nvidia", "Nvidea"],
+      "expected_company_id": 6,
+      "min_accuracy": 1.0
+    },
+    {
+      "id": "normalize-6",
+      "difficulty": "medium",
+      "variants": ["JPMorgan", "JP Morgan", "J.P. Morgan", "Chase", "JPMC", "JPMorgan Chase & Co."],
+      "expected_company_id": 17,
+      "min_accuracy": 0.8
+    },
+    {
+      "id": "normalize-7",
+      "difficulty": "medium",
+      "variants": ["AT&T", "ATT", "at&t", "AT and T", "American Telephone and Telegraph"],
+      "expected_company_id": 13,
+      "min_accuracy": 0.8
+    },
+    {
+      "id": "normalize-8",
+      "difficulty": "medium",
+      "variants": ["Walmart", "Wal-Mart", "walmart", "Walmart Inc.", "WMT", "Sam's Club"],
+      "expected_company_id": 2,
+      "min_accuracy": 0.8
+    },
+    {
+      "id": "normalize-9",
+      "difficulty": "hard",
+      "variants": ["Alphabet", "Alphabet Inc.", "Google LLC", "GOOGL", "YouTube", "DeepMind"],
+      "expected_company_id": 1,
+      "min_accuracy": 0.8
+    },
+    {
+      "id": "normalize-10",
+      "difficulty": "hard",
+      "variants": ["Pepsi", "PepsiCo", "Pepsi Co", "Frito-Lay", "Gatorade", "Quaker Oats"],
+      "expected_company_id": 9,
+      "min_accuracy": 0.8
     }
   ]
 }

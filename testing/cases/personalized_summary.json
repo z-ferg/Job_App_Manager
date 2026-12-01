@@ -71,6 +71,158 @@
       ],
       "sentiment_tolerance": 0.3,
       "min_feature_score": 0.85
+    },
+    {
+      "id": "summary-4",
+      "difficulty": "easy",
+      "input": {
+        "student_name": "Maria",
+        "stats": {"already_applied": 1}
+      },
+      "reference": {
+        "text": "Hey Maria, nice work getting your first application out this week with Google! Every application counts. Keep the momentum going by finding a couple more roles to apply to.",
+        "sentiment": 0.7
+      },
+      "required_features": [
+        {"name": "addresses student by name", "any_of": ["Maria"]},
+        {"name": "mentions the application", "any_of": ["Google", "application", "applied"]}
+      ],
+      "sentiment_tolerance": 0.3,
+      "min_feature_score": 1.0
+    },
+    {
+      "id": "summary-5",
+      "difficulty": "easy",
+      "input": {
+        "student_name": "John",
+        "stats": {"reminders_upcoming": 3}
+      },
+      "reference": {
+        "text": "Hey John, you have 3 reminders coming up this week. Stay on top of those deadlines and you'll be in great shape!",
+        "sentiment": 0.6
+      },
+      "required_features": [
+        {"name": "addresses student by name", "any_of": ["John"]},
+        {"name": "upcoming reminders count", "any_of": ["3", "three"]},
+        {"name": "mentions reminders", "any_of": ["reminder", "deadline", "due"]}
+      ],
+      "sentiment_tolerance": 0.3,
+      "min_feature_score": 1.0
+    },
+    {
+      "id": "summary-6",
+      "difficulty": "medium",
+      "input": {
+        "student_name": "Priya",
+        "stats": {"already_applied": 4, "interviews_upcoming": 2}
+      },
+      "reference": {
+        "text": "Hey Priya, great job sending out 4 applications! You also have 2 interviews coming up with Google and Amazon this week, so set aside some time to prepare. You've got this!",
+        "sentiment": 0.8
+      },
+      "required_features": [
+        {"name": "addresses student by name", "any_of": ["Priya"]},
+        {"name": "applications submitted count", "any_of": ["4", "four"]},
+        {"name": "mentions interviews", "any_of": ["interview", "interviews"]},
+        {"name": "names an interview company", "any_of": ["Google", "Amazon"]},
+        {"name": "suggests preparing", "any_of": ["prep", "prepare", "preparation", "practice", "review"]}
+      ],
+      "sentiment_tolerance": 0.3,
+      "min_feature_score": 0.8
+    },
+    {
+      "id": "summary-7",
+      "difficulty": "medium",
+      "input": {
+        "student_name": "Alex",
+        "stats": {}
+      },
+      "reference": {
+        "text": "Hey Alex, it looks like a quiet week so far. A great first step would be to find two or three roles that interest you and start your first applications. You've got this!",
+        "sentiment": 0.5
+      },
+      "required_features": [
+        {"name": "addresses student by name", "any_of": ["Alex"]},
+        {"name": "encourages getting started", "any_of": ["start", "first", "begin", "get going", "kick off"]}
+      ],
+      "sentiment_tolerance": 0.4,
+      "min_feature_score": 1.0
+    },
+    {
+      "id": "summary-8",
+      "difficulty": "medium",
+      "input": {
+        "student_name": "John",
+        "stats": {"awaiting_application": 8}
+      },
+      "reference": {
+        "text": "Hey John, you've lined up 8 roles you're interested in, which is a great start! None have been submitted yet, so let's aim to send out at least 3 this week.",
+        "sentiment": 0.5
+      },
+      "required_features": [
+        {"name": "addresses student by name", "any_of": ["John"]},
+        {"name": "applications awaiting count", "any_of": ["8", "eight"]},
+        {"name": "sets an application goal", "any_of": ["aim", "goal", "try to", "target", "next step", "action item"]}
+      ],
+      "sentiment_tolerance": 0.3,
+      "min_feature_score": 1.0
+    },
+    {
+      "id": "summary-9",
+      "difficulty": "hard",
+      "input": {
+        "student_name": "Maria",
+        "stats": {
+          "reminders_completed": 3,
+          "reminders_upcoming": 2,
+          "upcoming_fair": 1,
+          "interviews_upcoming": 1
+        }
+      },
+      "reference": {
+        "text": "Hey Maria, great job finishing 3 reminders last week! This week you have an interview with Google, 2 more reminders, and a career fair on Thursday. Make time to prep for the interview and bring copies of your resume to the fair!",
+        "sentiment": 0.7
+      },
+      "required_features": [
+        {"name": "addresses student by name", "any_of": ["Maria"]},
+        {"name": "acknowledges completed reminders", "any_of": ["completed", "finished", "wrapped up", "knocked out"]},
+        {"name": "mentions interview", "any_of": ["interview"]},
+        {"name": "names the interview company", "any_of": ["Google"]},
+        {"name": "mentions career fair", "any_of": ["fair"]},
+        {"name": "fair day", "any_of": ["Thursday", "{thursday_iso}", "{thursday_short}"]}
+      ],
+      "sentiment_tolerance": 0.3,
+      "min_feature_score": 0.85
+    },
+    {
+      "id": "summary-10",
+      "difficulty": "hard",
+      "input": {
+        "student_name": "John",
+        "stats": {
+          "awaiting_application": 6,
+          "already_applied": 12,
+          "reminders_completed": 5,
+          "reminders_upcoming": 7,
+          "upcoming_fair": 1,
+          "interviews_upcoming": 3
+        }
+      },
+      "reference": {
+        "text": "Hey John, what a week! You've submitted 12 applications and wrapped up 5 reminders. This week is packed: 3 interviews, 7 reminders, and a career fair on Thursday. Prioritize interview prep, then chip away at the 6 applications still waiting. Amazing work, keep it up!",
+        "sentiment": 0.8
+      },
+      "required_features": [
+        {"name": "addresses student by name", "any_of": ["John"]},
+        {"name": "applications submitted count", "any_of": ["12", "twelve"]},
+        {"name": "mentions interviews", "any_of": ["interview", "interviews"]},
+        {"name": "mentions career fair", "any_of": ["fair"]},
+        {"name": "fair day", "any_of": ["Thursday", "{thursday_iso}", "{thursday_short}"]},
+        {"name": "applications awaiting", "any_of": ["6", "six", "waiting", "awaiting", "not yet applied", "not applied"]},
+        {"name": "suggests prioritizing", "any_of": ["prioritize", "priority", "focus", "first"]}
+      ],
+      "sentiment_tolerance": 0.3,
+      "min_feature_score": 0.85
     }
   ]
 }

@@ -47,6 +47,55 @@
         "AI Specialist"
       ],
       "min_f1": 0.8
+    },
+    {
+      "id": "filter-4",
+      "difficulty": "easy",
+      "query": "Analyst",
+      "expected": ["Data Analyst", "Financial Analyst"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-5",
+      "difficulty": "easy",
+      "query": "Healthcare",
+      "expected": ["Registered Nurse"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-6",
+      "difficulty": "medium",
+      "query": "Marketing",
+      "expected": ["Marketing Coordinator", "Merchandising Intern"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-7",
+      "difficulty": "medium",
+      "query": "Engineering",
+      "expected": ["Data Engineer", "Software Engineer", "Software Engineer II", "Mechanical Engineer"],
+      "min_f1": 0.75
+    },
+    {
+      "id": "filter-8",
+      "difficulty": "medium",
+      "query": "HR",
+      "expected": ["Human Resources Generalist"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-9",
+      "difficulty": "hard",
+      "query": "ML",
+      "expected": ["AI Specialist"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-10",
+      "difficulty": "hard",
+      "query": "Logistics",
+      "expected": ["Supply Chain Manager"],
+      "min_f1": 1.0
     }
   ]
 }

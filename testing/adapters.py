@@ -79,8 +79,16 @@ def _rows_from_stats(stats: dict) -> tuple[list, list, list, list]:
         reminders.append({"reminder_type": "Event Application", "target_label": "Fall Career Fair",
                           "reminder_date": due, "completed": False})
 
+    # Interviews are for the first applications (COMPANIES order: Google, Amazon, Microsoft, ...)
+    interviews = []
+    for i in range(stats.get("interviews_upcoming", 0)):
+        company, role = COMPANIES[i % len(COMPANIES)]
+        when = datetime.combine(monday + timedelta(days=2 + i % 3), datetime.min.time()).replace(hour=14)
+        interviews.append({"company_name": company, "role_title": role, "interview_modality": "Video",
+                           "interview_type": "Technical", "interview_date": when, "notes": None})
+
     reminders.sort(key=lambda r: r["reminder_date"])
-    return applications, reminders, [], completed
+    return applications, reminders, interviews, completed
 
 
 def personalized_summary(student_name: str, stats: dict) -> str:
