@@ -1,6 +1,5 @@
 from dotenv import load_dotenv
 from openai import OpenAI
-from typing import List
 
 import os
 import math
@@ -9,7 +8,6 @@ import math
 load_dotenv()
 openai_api_key = os.getenv('ARC_API_KEY')
 openai_api_base = "https://llm-api.arc.vt.edu/api/v1"
-
 SYSTEM_PROMPT = {
     "role":     "system",
     "content":  "You are a helpful assistant."
@@ -55,7 +53,7 @@ def chat_func(prompt: str) -> str:
         task = "Given a question, retrieve passages that answer it"
         limit = 1 (Use -1 for entire list)
 """
-def semantic_search(docs: List[str], query: str, task: str, limit: int = -1) -> str:
+def semantic_search(docs: list[str], query: str, task: str, limit: int = -1) -> str:
     client = arc_llm()
     
     def embed(texts):

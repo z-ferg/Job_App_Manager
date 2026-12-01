@@ -1,8 +1,10 @@
 """Weekly summary: generate an LLM-powered report of the student's progress."""
 
+import asyncio
+import openai
 from datetime import date, datetime, timedelta
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, HTTPException
 from psycopg import AsyncConnection
 
 from ..db import fetch_all, get_conn
@@ -207,6 +209,10 @@ async def weekly_summary(
     # Build prompt and call LLM
     messages = _build_prompt(applications, reminders, interviews, completed, student_name)
     client = arc_llm()
-    response = llm_chat(client, messages)
+
+    try:
+        response = await asyncio.to_thread(llm_chat, client, messages)
+    except openai.APIStatusError as e:
+        raise HTTPException(status_code=502, detail="LLM server did not respond. Are you connected to the Virginia Tech VPN?")
 
     return response.choices[0].message.content
