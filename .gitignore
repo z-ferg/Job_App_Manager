@@ -14,3 +14,6 @@
 
 # Auto-generated OS files
 **.DS_Store
+# Test output
+**.pytest_cache
+testing/results

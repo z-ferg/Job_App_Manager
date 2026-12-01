@@ -1,0 +1,52 @@
+{
+  "feature": "smart_filtering",
+  "description": "Given a search query, return the job titles from the candidate pool that are relevant. Scored on the predicted vs. expected list of titles (precision / recall / F1).",
+  "candidates": [
+    "Data Analyst",
+    "Data Engineer",
+    "Database Administrator",
+    "Software Developer",
+    "Software Engineer",
+    "Software Engineer II",
+    "IT Specialist",
+    "AI Specialist",
+    "Merchandising Intern",
+    "Marketing Coordinator",
+    "Financial Analyst",
+    "Mechanical Engineer",
+    "Supply Chain Manager",
+    "Registered Nurse",
+    "Sales Associate",
+    "Human Resources Generalist"
+  ],
+  "cases": [
+    {
+      "id": "filter-1",
+      "difficulty": "easy",
+      "query": "Database",
+      "expected": ["Data Analyst", "Data Engineer", "Database Administrator"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-2",
+      "difficulty": "medium",
+      "query": "SWE",
+      "expected": ["Software Developer", "Software Engineer", "Software Engineer II"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-3",
+      "difficulty": "hard",
+      "query": "CS",
+      "expected": [
+        "IT Specialist",
+        "Software Developer",
+        "Software Engineer",
+        "Software Engineer II",
+        "Data Analyst",
+        "AI Specialist"
+      ],
+      "min_f1": 0.8
+    }
+  ]
+}

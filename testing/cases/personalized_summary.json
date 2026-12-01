@@ -1,0 +1,76 @@
+{
+  "feature": "personalized_summary",
+  "description": "Given a student's weekly stats, generate an encouraging summary. Scored on sentiment (LLM judge, -1 to 1) and inclusion of key features (each feature passes if any of its phrases appears, case-insensitive).",
+  "notes": "Phrases may use {thursday_iso} (e.g. 2026-12-03) and {thursday_short} (e.g. Dec 3), filled in with this week's Thursday at run time.",
+  "cases": [
+    {
+      "id": "summary-1",
+      "difficulty": "easy",
+      "input": {
+        "student_name": "John",
+        "stats": {"awaiting_application": 5, "already_applied": 3}
+      },
+      "reference": {
+        "text": "Hey John, great work this week! You were able to get 3 more applications completed and are making solid progress on your goals. You have 5 more applications awaiting, lets try to get 3 of those completed this week!",
+        "sentiment": 0.7
+      },
+      "required_features": [
+        {"name": "addresses student by name", "any_of": ["John"]},
+        {"name": "applications submitted count", "any_of": ["3", "three"]},
+        {"name": "applications awaiting count", "any_of": ["5", "five"]}
+      ],
+      "sentiment_tolerance": 0.3,
+      "min_feature_score": 1.0
+    },
+    {
+      "id": "summary-2",
+      "difficulty": "medium",
+      "input": {
+        "student_name": "John",
+        "stats": {"reminders_completed": 2, "reminders_upcoming": 4, "upcoming_fair": 1}
+      },
+      "reference": {
+        "text": "Hey John, you've had quite a week! Nice job getting those reminders completed. This upcoming week you have 4 reminders, plus an upcoming fair on Thursday!",
+        "sentiment": 0.8
+      },
+      "required_features": [
+        {"name": "addresses student by name", "any_of": ["John"]},
+        {"name": "acknowledges completed reminders", "any_of": ["completed", "finished", "wrapped up", "knocked out"]},
+        {"name": "upcoming reminders count", "any_of": ["4", "four"]},
+        {"name": "mentions career fair", "any_of": ["fair"]},
+        {"name": "fair day", "any_of": ["Thursday", "{thursday_iso}", "{thursday_short}"]}
+      ],
+      "sentiment_tolerance": 0.3,
+      "min_feature_score": 0.8
+    },
+    {
+      "id": "summary-3",
+      "difficulty": "hard",
+      "input": {
+        "student_name": "John",
+        "stats": {
+          "awaiting_application": 5,
+          "already_applied": 3,
+          "reminders_completed": 2,
+          "reminders_upcoming": 4,
+          "upcoming_fair": 1
+        }
+      },
+      "reference": {
+        "text": "Hey John, wow you have been busy! Amazing job submitting those applications and reminders, you are right on track! This week you have upcoming reminders and a career fair on Thursday, let's try to get at least 2 more applications submitted too. Best of luck with everything and see you next time you log in!",
+        "sentiment": 0.6
+      },
+      "required_features": [
+        {"name": "addresses student by name", "any_of": ["John"]},
+        {"name": "acknowledges submitted applications", "any_of": ["applied", "submitted", "applications"]},
+        {"name": "acknowledges completed reminders", "any_of": ["completed", "finished", "wrapped up", "knocked out"]},
+        {"name": "mentions upcoming reminders", "any_of": ["reminder", "follow-up", "follow up", "deadline"]},
+        {"name": "mentions career fair", "any_of": ["fair"]},
+        {"name": "fair day", "any_of": ["Thursday", "{thursday_iso}", "{thursday_short}"]},
+        {"name": "sets an application goal", "any_of": ["aim", "goal", "try to", "target", "next step", "action item"]}
+      ],
+      "sentiment_tolerance": 0.3,
+      "min_feature_score": 0.85
+    }
+  ]
+}
