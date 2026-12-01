@@ -1,0 +1,100 @@
+{
+  "feature": "data_normalization",
+  "description": "Map each user-entered company name variant to the canonical company ID. Scored on the share of variants that map to the expected ID.",
+  "notes": "Companies mirror db/seed.sql, plus Meta (not in the seed yet) so case 3 has a target.",
+  "companies": [
+    {"company_id": 1,  "company_name": "Google"},
+    {"company_id": 2,  "company_name": "Walmart"},
+    {"company_id": 3,  "company_name": "Amazon"},
+    {"company_id": 4,  "company_name": "Apple"},
+    {"company_id": 5,  "company_name": "Microsoft"},
+    {"company_id": 6,  "company_name": "NVIDIA"},
+    {"company_id": 7,  "company_name": "Wells Fargo"},
+    {"company_id": 8,  "company_name": "Intel"},
+    {"company_id": 9,  "company_name": "PepsiCo"},
+    {"company_id": 10, "company_name": "FedEx"},
+    {"company_id": 11, "company_name": "Uber"},
+    {"company_id": 12, "company_name": "CVS Health"},
+    {"company_id": 13, "company_name": "AT&T"},
+    {"company_id": 14, "company_name": "Costco"},
+    {"company_id": 15, "company_name": "Cigna"},
+    {"company_id": 16, "company_name": "Kroger"},
+    {"company_id": 17, "company_name": "JPMorgan Chase"},
+    {"company_id": 18, "company_name": "Verizon"},
+    {"company_id": 19, "company_name": "Ford"},
+    {"company_id": 20, "company_name": "Anthem"},
+    {"company_id": 21, "company_name": "Meta"}
+  ],
+  "cases": [
+    {
+      "id": "normalize-1",
+      "difficulty": "easy",
+      "variants": ["Google", "google", "gogle"],
+      "expected_company_id": 1,
+      "min_accuracy": 1.0
+    },
+    {
+      "id": "normalize-2",
+      "difficulty": "medium",
+      "variants": ["AWS", "Amazon", "amazon", "AMZN", "Amazon Web Services"],
+      "expected_company_id": 3,
+      "min_accuracy": 1.0
+    },
+    {
+      "id": "normalize-3",
+      "difficulty": "hard",
+      "variants": ["Meta", "Facebook", "FB", "Meta Platforms, Inc.", "facebok", "Instagram", "WhatsApp"],
+      "expected_company_id": 21,
+      "min_accuracy": 0.85
+    },
+    {
+      "id": "normalize-4",
+      "difficulty": "easy",
+      "variants": ["Microsoft", "microsoft", "Microsfot", "Microsoft Corporation"],
+      "expected_company_id": 5,
+      "min_accuracy": 1.0
+    },
+    {
+      "id": "normalize-5",
+      "difficulty": "easy",
+      "variants": ["NVIDIA", "Nvidia", "nvidia", "Nvidea"],
+      "expected_company_id": 6,
+      "min_accuracy": 1.0
+    },
+    {
+      "id": "normalize-6",
+      "difficulty": "medium",
+      "variants": ["JPMorgan", "JP Morgan", "J.P. Morgan", "Chase", "JPMC", "JPMorgan Chase & Co."],
+      "expected_company_id": 17,
+      "min_accuracy": 0.8
+    },
+    {
+      "id": "normalize-7",
+      "difficulty": "medium",
+      "variants": ["AT&T", "ATT", "at&t", "AT and T", "American Telephone and Telegraph"],
+      "expected_company_id": 13,
+      "min_accuracy": 0.8
+    },
+    {
+      "id": "normalize-8",
+      "difficulty": "medium",
+      "variants": ["Walmart", "Wal-Mart", "walmart", "Walmart Inc.", "WMT", "Sam's Club"],
+      "expected_company_id": 2,
+      "min_accuracy": 0.8
+    },
+    {
+      "id": "normalize-9",
+      "difficulty": "hard",
+      "variants": ["Alphabet", "Alphabet Inc.", "Google LLC", "GOOGL", "YouTube", "DeepMind"],
+      "expected_company_id": 1,
+      "min_accuracy": 0.8
+    },
+    {
+      "id": "normalize-10",
+      "difficulty": "hard",
+      "variants": ["Pepsi", "PepsiCo", "Pepsi Co", "Frito-Lay", "Gatorade", "Quaker Oats"],
+      "expected_company_id": 9,
+      "min_accuracy": 0.8
+    }
+  ]
+}

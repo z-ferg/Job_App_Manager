@@ -1,0 +1,101 @@
+{
+  "feature": "smart_filtering",
+  "description": "Given a search query, return the job titles from the candidate pool that are relevant. Scored on the predicted vs. expected list of titles (precision / recall / F1).",
+  "candidates": [
+    "Data Analyst",
+    "Data Engineer",
+    "Database Administrator",
+    "Software Developer",
+    "Software Engineer",
+    "Software Engineer II",
+    "IT Specialist",
+    "AI Specialist",
+    "Merchandising Intern",
+    "Marketing Coordinator",
+    "Financial Analyst",
+    "Mechanical Engineer",
+    "Supply Chain Manager",
+    "Registered Nurse",
+    "Sales Associate",
+    "Human Resources Generalist"
+  ],
+  "cases": [
+    {
+      "id": "filter-1",
+      "difficulty": "easy",
+      "query": "Database",
+      "expected": ["Data Analyst", "Data Engineer", "Database Administrator"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-2",
+      "difficulty": "medium",
+      "query": "SWE",
+      "expected": ["Software Developer", "Software Engineer", "Software Engineer II"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-3",
+      "difficulty": "hard",
+      "query": "CS",
+      "expected": [
+        "IT Specialist",
+        "Software Developer",
+        "Software Engineer",
+        "Software Engineer II",
+        "Data Analyst",
+        "AI Specialist"
+      ],
+      "min_f1": 0.8
+    },
+    {
+      "id": "filter-4",
+      "difficulty": "easy",
+      "query": "Analyst",
+      "expected": ["Data Analyst", "Financial Analyst"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-5",
+      "difficulty": "easy",
+      "query": "Healthcare",
+      "expected": ["Registered Nurse"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-6",
+      "difficulty": "medium",
+      "query": "Marketing",
+      "expected": ["Marketing Coordinator", "Merchandising Intern"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-7",
+      "difficulty": "medium",
+      "query": "Engineering",
+      "expected": ["Data Engineer", "Software Engineer", "Software Engineer II", "Mechanical Engineer"],
+      "min_f1": 0.75
+    },
+    {
+      "id": "filter-8",
+      "difficulty": "medium",
+      "query": "HR",
+      "expected": ["Human Resources Generalist"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-9",
+      "difficulty": "hard",
+      "query": "ML",
+      "expected": ["AI Specialist"],
+      "min_f1": 1.0
+    },
+    {
+      "id": "filter-10",
+      "difficulty": "hard",
+      "query": "Logistics",
+      "expected": ["Supply Chain Manager"],
+      "min_f1": 1.0
+    }
+  ]
+}

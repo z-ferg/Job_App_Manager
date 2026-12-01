@@ -2,6 +2,18 @@
 *venv
 **__pycache__
 **.egg-info
+**build
+
+# Node
+**node_modules
+**dist
 
 # Config & Environment
 .env
+.idea
+
+# Auto-generated OS files
+**.DS_Store
+# Test output
+**.pytest_cache
+testing/results
