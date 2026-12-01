@@ -5,6 +5,8 @@ real implementation lands (or changes signature), update only the matching funct
 the case files and scoring stay the same.
 """
 
+import os
+from jam.llm.normalization import normalize_company as _normalize_company
 from datetime import date, datetime, timedelta
 
 from jam.llm.conversations import arc_llm, chat_func, llm_chat, semantic_search
@@ -111,13 +113,11 @@ def judge_sentiment(text: str) -> str:
 #  Data normalization                                                    #
 # ---------------------------------------------------------------------- #
 
+# ---------------------------------------------------------------------- #
+#  Data normalization                                                    #
+# ---------------------------------------------------------------------- #
+
 def normalize_company(companies: list[dict], variant: str) -> int | None:
-    """BASELINE: nearest company name by embedding. Replace with the real normalizer."""
-    names = [c["company_name"] for c in companies]
-    ranked = semantic_search(
-        docs=names,
-        query=variant,
-        task="Given a company name, abbreviation, product, or misspelling, retrieve the parent company",
-    )
-    best = ranked[0]
-    return next(c["company_id"] for c in companies if c["company_name"] == best)
+    """Runs the selected experimental condition (A, B, C, or D; default D)."""
+    condition = os.getenv("NORM_CONDITION", "D")
+    return _normalize_company(companies, variant, condition=condition)

@@ -1,11 +1,13 @@
 """Applications: the core resource. CRUD, filters, listing autofill, status summary."""
 
+import asyncio
 from datetime import date
 from enum import Enum
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from psycopg import AsyncConnection
 from pydantic import BaseModel, model_validator
+from ..llm.normalization import normalize_company
 
 from ..db import (
     build_where,
@@ -171,26 +173,25 @@ async def create_application(
     elif "company_name" not in data:
         company = await get_row(conn, "company", "company_id", body.company_id)
         data["company_name"] = company["company_name"]
+    elif body.company_id is None:
+        # Background LLM normalization for manually typed company names
+        companies = await fetch_all(
+            conn, "SELECT company_id, company_name FROM company ORDER BY company_id"
+        )
+        try:
+            matched_id = await asyncio.to_thread(
+                normalize_company, companies, body.company_name
+            )
+        except Exception:
+            matched_id = None
+
+        if matched_id is not None:
+            matched = next(c for c in companies if c["company_id"] == matched_id)
+            data["company_id"] = matched["company_id"]
+            data["company_name"] = matched["company_name"]
 
     # 409 if this student already applied to this listing (uq_application_student_listing).
     return await insert_row(conn, "application", data)
-
-
-@router.patch("/{application_id}", response_model=ApplicationRead)
-async def update_application(
-    application_id: int,
-    body: ApplicationUpdate,
-    conn: AsyncConnection = Depends(get_conn),
-):
-    # Moving an application out of 'Not Applied' without a date_applied on the row
-    # trips chk_application_date_applied (returned as a 422 by the error handler).
-    return await update_row(
-        conn,
-        "application",
-        "application_id",
-        application_id,
-        body.model_dump(exclude_unset=True),
-    )
 
 
 @router.delete("/{application_id}", status_code=204)
