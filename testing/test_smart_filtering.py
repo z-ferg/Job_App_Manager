@@ -11,7 +11,7 @@ CANDIDATES = load_cases(FEATURE)["candidates"]
 @pytest.mark.llm
 @pytest.mark.parametrize("case", case_params(FEATURE))
 def test_smart_filtering(case):
-    predicted = adapters.smart_filter(CANDIDATES, case["query"], k=len(case["expected"]))
+    predicted = adapters.smart_filter(CANDIDATES, case["query"])
     metrics = set_metrics(predicted, case["expected"])
     record_result(FEATURE, {"id": case["id"], "difficulty": case["difficulty"],
                             "query": case["query"], "predicted": predicted, **metrics})

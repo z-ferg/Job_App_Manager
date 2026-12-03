@@ -7,6 +7,7 @@ the case files and scoring stay the same.
 
 import os
 from jam.llm.normalization import normalize_company as _normalize_company
+from jam.llm.smart_filter import smart_filter as _smart_filter
 from datetime import date, datetime, timedelta
 
 from jam.llm.conversations import arc_llm, chat_func, llm_chat, semantic_search
@@ -16,19 +17,9 @@ from jam.routers.weekly_summary import _build_prompt, _week_boundaries
 #  Smart filtering                                                       #
 # ---------------------------------------------------------------------- #
 
-def smart_filter(candidates: list[str], query: str, k: int) -> list[str]:
-    """BASELINE until a real smart-filter function exists.
-
-    semantic_search only ranks titles and has no cutoff, so this takes the top `k`, where the
-    test passes k = len(expected). That measures ranking quality only. Replace it with the real
-    function (which should pick its own cutoff) and drop the `k` argument.
-    """
-    ranked = semantic_search(
-        docs=candidates,
-        query=query,
-        task="Given a job search query, retrieve job titles relevant to it",
-    )
-    return ranked[:k]
+def smart_filter(candidates: list[str], query: str) -> list[str]:
+    """Runs the selected experimental condition (A-E; default D) via SMART_CONDITION."""
+    return _smart_filter(candidates, query, condition=os.getenv("SMART_CONDITION", "D"))
 
 
 # ---------------------------------------------------------------------- #

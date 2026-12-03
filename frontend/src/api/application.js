@@ -23,3 +23,8 @@ export async function updateApp(application_id, fields) {
 export async function deleteApp(application_id) {
     return request(`/applications/${application_id}`, { method: 'DELETE' });
 }
+
+// Ids of this student's applications whose role matches a fuzzy phrase ("SWE", "healthcare").
+export async function smartFilterApps(student_id, q) {
+    return request(`/smart-filter/applications?student_id=${student_id}&q=${encodeURIComponent(q)}`);
+}

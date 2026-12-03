@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useOutletContext, useSearchParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { StatusSelect } from '../components/StatusBadge.jsx';
@@ -6,6 +6,8 @@ import CompanyAvatar from '../components/CompanyAvatar.jsx';
 import FilterPills from '../components/FilterPills.jsx';
 import { STATUSES } from '../data.js';
 import { formatShort, parseDate } from '../utils/dates.js';
+import { getStudent } from '../api/auth.js';
+import { smartFilterApps } from '../api/application.js';
 
 const EMPTY_FORM = { company: '', role: '', location: '', status: 'Applied', applied: '', next: '' };
 
@@ -75,7 +77,35 @@ export default function Applications() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [filter, setFilter] = useState('All');
   const [query, setQuery] = useState('');
+  const [smartIds, setSmartIds] = useState(null); // ids the LLM matched for the current query
+  const [smartLoading, setSmartLoading] = useState(false);
   const showForm = searchParams.get('new') === '1';
+
+  // Smart search: after the user pauses typing, ask the backend which role titles match the phrase.
+  useEffect(() => {
+    const phrase = query.trim();
+    const student = getStudent();
+    if (!phrase || !student) {
+      setSmartIds(null);
+      return undefined;
+    }
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      setSmartLoading(true);
+      try {
+        const ids = await smartFilterApps(student.student_id, phrase);
+        if (!cancelled) setSmartIds(new Set(ids));
+      } catch {
+        if (!cancelled) setSmartIds(null); // fall back to plain substring search
+      } finally {
+        if (!cancelled) setSmartLoading(false);
+      }
+    }, 500);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [query]);
 
   const openForm = () => setSearchParams({ new: '1' });
   const closeForm = () => setSearchParams({});
@@ -111,7 +141,12 @@ export default function Applications() {
   const q = query.trim().toLowerCase();
   const visible = applications
     .filter((a) => filter === 'All' || a.status === filter)
-    .filter((a) => !q || `${a.company} ${a.role}`.toLowerCase().includes(q))
+    .filter(
+      (a) =>
+        !q ||
+        `${a.company} ${a.role}`.toLowerCase().includes(q) ||
+        (smartIds?.has(a.id) ?? false),
+    )
     .sort((a, b) => (b.applied ? parseDate(b.applied) : 0) - (a.applied ? parseDate(a.applied) : 0));
 
   return (
@@ -145,10 +180,11 @@ export default function Applications() {
           <input
             id="search"
             type="search"
-            placeholder="Search company or role"
+            placeholder="Search company or role (try “SWE” or “healthcare”)"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
+          {smartLoading && <span className="muted" aria-live="polite">Smart search…</span>}
         </div>
       </div>
 
