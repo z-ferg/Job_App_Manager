@@ -19,3 +19,7 @@ def test_smart_filtering(case):
     assert metrics["f1"] >= case["min_f1"], (
         f"F1 {metrics['f1']} < {case['min_f1']}; missing={metrics['missing']} extra={metrics['extra']}"
     )
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

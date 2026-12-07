@@ -5,10 +5,19 @@ from datetime import date
 import json
 from pathlib import Path
 from statistics import median
+import sys
 import time
 
-from jam.llm.conversations import arc_llm
-from jam.llm.normalization import normalize_company
+from dotenv import load_dotenv
+
+# Same setup as conftest.py: make backend/src importable and load the repo's .env
+# before importing jam (conversations.py reads ARC_API_KEY at import time).
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "backend" / "src"))
+load_dotenv(REPO_ROOT / ".env")
+
+from jam.llm.conversations import arc_llm  # noqa: E402
+from jam.llm.normalization import normalize_company  # noqa: E402
 
 CASES_PATH = Path(__file__).resolve().parent / "cases" / "data_normalization.json"
 

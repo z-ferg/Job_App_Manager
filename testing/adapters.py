@@ -6,12 +6,23 @@ the case files and scoring stay the same.
 """
 
 import os
-from jam.llm.normalization import normalize_company as _normalize_company
-from jam.llm.smart_filter import smart_filter as _smart_filter
+import sys
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
-from jam.llm.conversations import arc_llm, chat_func, llm_chat, semantic_search
-from jam.routers.weekly_summary import _build_prompt, _week_boundaries
+from dotenv import load_dotenv
+
+# Make backend/src importable and load the repo's .env even when this module is used
+# outside pytest (conftest.py does the same, but only when pytest loads it).
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(_REPO_ROOT / "backend" / "src") not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT / "backend" / "src"))
+load_dotenv(_REPO_ROOT / ".env")
+
+from jam.llm.conversations import chat_func  # noqa: E402
+from jam.llm.normalization import normalize_company as _normalize_company  # noqa: E402
+from jam.llm.smart_filter import smart_filter as _smart_filter  # noqa: E402
+from jam.llm.weekly_summary import _week_boundaries, generate_summary  # noqa: E402
 
 # ---------------------------------------------------------------------- #
 #  Smart filtering                                                       #
@@ -84,11 +95,12 @@ def _rows_from_stats(stats: dict) -> tuple[list, list, list, list]:
     return applications, reminders, interviews, completed
 
 
-def personalized_summary(student_name: str, stats: dict) -> str:
-    """Runs the weekly_summary prompt + LLM call on synthetic rows (no database needed)."""
+def personalized_summary(student_name: str, stats: dict, condition: str | None = None) -> str:
+    """Runs a weekly summary condition (A-D; default B, what the router uses, or
+    SUMMARY_CONDITION) on synthetic rows (no database needed)."""
     applications, reminders, interviews, completed = _rows_from_stats(stats)
-    messages = _build_prompt(applications, reminders, interviews, completed, student_name)
-    return llm_chat(arc_llm(), messages).choices[0].message.content
+    return generate_summary(applications, reminders, interviews, completed, student_name,
+                            condition=condition or os.getenv("SUMMARY_CONDITION", "B"))
 
 
 def judge_sentiment(text: str) -> str:
@@ -99,10 +111,6 @@ def judge_sentiment(text: str) -> str:
         f"Message:\n{text}"
     )
 
-
-# ---------------------------------------------------------------------- #
-#  Data normalization                                                    #
-# ---------------------------------------------------------------------- #
 
 # ---------------------------------------------------------------------- #
 #  Data normalization                                                    #

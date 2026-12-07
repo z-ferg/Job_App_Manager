@@ -23,3 +23,7 @@ def test_personalized_summary(case):
 
     assert features["score"] >= case["min_feature_score"], f"Missing features: {features['missing']}"
     assert abs(sentiment - target) <= tol, f"Sentiment {sentiment} not within {tol} of {target}"
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
